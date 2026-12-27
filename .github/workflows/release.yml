@@ -15,6 +15,7 @@ jobs:
     # Publish from main only.
     if: github.ref == 'refs/heads/main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    container: ghcr.io/losos-project/common:latest
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -22,8 +23,8 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust and GitHub CLI
+        run: nix profile add nixpkgs#rustc nixpkgs#cargo nixpkgs#gcc nixpkgs#gh
 
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
