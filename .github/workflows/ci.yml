@@ -12,12 +12,13 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
+    container: ghcr.io/losos-project/common:latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+        run: nix profile add nixpkgs#rustc nixpkgs#cargo nixpkgs#gcc
 
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
